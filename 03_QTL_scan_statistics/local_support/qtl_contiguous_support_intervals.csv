@@ -1,0 +1,4 @@
+"environment","lead","chr","start_bp","end_bp","n_markers","rule"
+"YPD","10591261_chr15_559715_T_A",15,552422,569691,23,"contiguous 1.5-LOD drop support interval; not a confidence interval"
+"Magnesium_Chloride","10591261_chr15_559715_T_A",15,552776,569691,22,"contiguous 1.5-LOD drop support interval; not a confidence interval"
+"Zeocin","10206221_chr15_174675_T_C",15,155276,195072,49,"contiguous 1.5-LOD drop support interval; not a confidence interval"
