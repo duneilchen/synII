@@ -64,6 +64,4 @@ Additional numerical results are provided in the Source Data and Supplementary T
 
 Please cite the associated manuscript when using these data or analysis scripts:
 
--   Chen, J., Zheng, J. et al. *Non-heritable fitness of synthetic yeast carrying synII*. (2027).
-
-Add the published article citation and DOI when available; no DOI or publication status is asserted here.
+-   Chen, J., Zheng, J. et al. Non-heritable fitness of synthetic yeast carrying synII. (2027).
