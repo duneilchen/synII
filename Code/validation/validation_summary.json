@@ -1,0 +1,10 @@
+{
+  "checks_passed": 284,
+  "checks_failed": 0,
+  "focal_marker": "10591261_chr15_559715_T_A",
+  "full_sample_marker_scores": 81361,
+  "common_cohort_marker_scores": 81361,
+  "supplementary_tables_compared": 23,
+  "all_permutations_rerun": false,
+  "note": "Existing full null distributions are retained unless --recompute was used."
+}
