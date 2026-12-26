@@ -1,0 +1,5 @@
+tester,mating_type,reported_genotype,reported_synII_design_version,source,interpretation
+BY4741-derived,MATa,MATa his3Δ1 leu2Δ0 lys2Δ0 ura3Δ0 hoΔ::kanMX,not specified,"Original study manuscript main.pdf, page 8",Nominal genotype transcribed from source; not a whole-genome verification of each assayed clone.
+BY4741-derived,MATα,MATα his3Δ1 leu2Δ0 lys2Δ0 ura3Δ0 hoΔ::kanMX,not specified,"Original study manuscript main.pdf, page 8",Nominal genotype transcribed from source; not a whole-genome verification of each assayed clone.
+YS033-derived synII,MATa,MATa his3Δ1 leu2Δ0 LYS2 met15Δ0 ura3Δ0 hoΔ::kanMX synII,chr02_9.03,"Original study manuscript main.pdf, page 8",Nominal genotype transcribed from source; not a whole-genome verification of each assayed clone.
+YS033-derived synII,MATα,MATα his3Δ1 leu2Δ0 LYS2 met15Δ0 ura3Δ0 hoΔ::kanMX synII,chr02_9.03,"Original study manuscript main.pdf, page 8",Nominal genotype transcribed from source; not a whole-genome verification of each assayed clone.
