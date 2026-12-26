@@ -1,147 +1,122 @@
-## Data
--   [BYxRM_GenoData.txt](https://github.com/JTChen98/F2_synII/blob/main/Data/BYxRM_GenoData.txt)
+# Non-heritable fitness of synthetic yeast carrying synII
 
-    The genotype data for 1,008 F2 intercross segregants.
+Analysis code and data accompanying the manuscript by Jiantao Chen, Ju Zheng and colleagues.
 
--   [pheno_raw_BY.Rdata](https://github.com/JTChen98/F2_synII/blob/main/Data/pheno_raw_BY.Rdata)
-    
-    Contains an R list object called 'pheno_raw_BY'. Each element in the list is a different phenotype. This file contains replicate the measurements for each phenotype and segregant in BY group, where each of the F2 haploid individuals was mated with lab strains derived from BY4741.
-    
--   [pheno_raw_synII.Rdata](https://github.com/JTChen98/F2_synII/blob/main/Data/pheno_raw_synII.Rdata)
-    
-    Contains an R list object called 'pheno_raw_synII'. Each element in the list is a different phenotype. This file contains replicate the measurements for each phenotype and segregant in synII group, where each of the F2 haploid individuals was mated with the same lab strains but whose chromosome II had been replaced by the synthetic version.
+This study compares colony growth at 48 h in matched yeast tester crosses, using BY4741-derived and synthetic chromosome II (synII)-derived testers across recombinant BY × RM genetic backgrounds. The analyses include paired phenotypes, coordinate-adjusted genome-wide QTL mapping, focal-marker effects, semisynthetic-chromosome and gene-deletion experiments, and RNA expression analyses.
 
--   [cross_BY_res.Rdata](https://github.com/JTChen98/F2_synII/blob/main/Data/cross_BY_res.Rdata)
-   
-    Contains an R/QTL cross object called 'cross_BY_res', with average phenotype residuals for each segregant in BY group and genotypes calls for each segregant. Also contains the genetic map.
+## Repository contents
 
--   [cross_synII_res.Rdata](https://github.com/JTChen98/F2_synII/blob/main/Data/cross_synII_res.Rdata)
-   
-    Contains an R/QTL cross object called 'cross_synII_res', with average phenotype residuals for each segregant in synII group and genotypes calls for each segregant. Also contains the genetic map.
+| Directory | Contents |
+| --- | --- |
+| [01_Growth_measurements](01_Growth_measurements/) | Spot-level colony growth measurements and background-level tester-state means at 48 h. |
+| [02_Paired_phenotypes](02_Paired_phenotypes/) | Matched growth differences, coordinate residuals, semisynthetic construct contrasts and yeast knockout (YKO) contrasts. |
+| [03_QTL_scan_statistics](03_QTL_scan_statistics/) | Full-sample, common-cohort and conditional MgCl2 scans, archived permutation maxima and local support intervals. |
+| [04_Metadata](04_Metadata/) | BY × RM genotypes, focal haplotypes, plate layout, strain information, construct intervals, YKO background information and annotation provenance. |
+| [Code](Code/) | Numbered R and shell analysis scripts, shared functions, figure code and validation records. |
 
--   [align.txt](https://github.com/JTChen98/F2_synII/blob/main/Data/align.txt)
+The experimental panel comprises 1,008 recombinant backgrounds. The analysis-specific sample sizes reflect measured-data completeness; the common-cohort QTL analysis uses 912 backgrounds. The paired growth response is the synII-derived minus BY4741-derived tester-state mean in mm².
 
-    The alignment result between the wild-type chomosome II reference sequence and synII.
+## Analysis workflow
 
-**Note: We performed multiple regression for the phenotypes with the following covariates: effect of growth on control media YPD, 384-well measurement plate number, row, column, and round. The residuals were used for downstream analysis.**
+| Modules | Analysis |
+| --- | --- |
+| 01–02 | Growth data preparation and paired phenotype statistics |
+| 03–09 | Genotype preparation, full/common-cohort/conditional QTL scans, permutation calibration, focal-marker effects and local linkage |
+| 10–11 | Semisynthetic construct and adjacent-stage contrasts |
+| 12–13 | YKO contrasts and sensitivity analyses |
+| 14 | Optional XAEM quantification launcher |
+| 15–20 | RNA preprocessing, tester-state and haplotype effects, gene-set analysis, count-model sensitivity and RNA–growth correlations |
+| 21 | Mating-type, marker and sequencing QC metadata |
 
-## Analysis
+Shared functions are under `Code/R/`. Figure scripts are under `Code/figures/`. The numerical validation records are under [Code/validation](Code/validation/).
 
-### QTL mapping
+## Reproduce the public-data analyses
 
-QTL analysis was performed using the R package [qtl v1.66](https://rqtl.org/), the code can be found in [QTL.mapping.R](https://github.com/JTChen98/F2_synII/blob/main/Code/QTL.mapping.R).
+The reference software environment is R 3.6.3 with the package versions recorded in `Code/renv.lock` and `Code/sessionInfo.txt`. Install R and the recorded packages before running the analysis. No clean-machine restoration has been certified.
 
--   Get chromosome offsets (to convert from marker index per chromosome to marker index across genome)
+A complete checkout must include `Code/inputs/`, `Code/reference/`, `Code/inputs/metadata/table_column_map.csv`, `Code/INPUT_MANIFEST.csv`, `Code/renv.lock`, `Code/tests/test_permutation_replay.R` and `04_Metadata/candidate_gene_evidence.csv` in addition to the numbered scripts and data directories. If any of these are absent, the checkout contains only part of the required release and the complete workflow cannot run from that checkout alone.
 
-``` r
-mindex.split = getMarkerIndexSplit(cross)
-chr.mindex.offset = sapply(mindex.split, min)-1
+Clone from a parent directory, then run the commands in the Code directory after obtaining all public release files. If you already have a complete checkout, skip the clone step:
+
+```bash
+git clone https://github.com/duneilchen/synII.git
+cd synII/Code
+# Optional: restore the recorded R packages.
+Rscript restore_environment.R .
+
+# Refit the public-data models and produce tables.
+Rscript run_pipeline.R .
+Rscript generate_tables.R .
+Rscript validate_results.R .
+
+# Check the archived permutation calibration.
+Rscript tests/test_permutation_replay.R .
+
+# Prepare quantitative figure inputs.
+Rscript run_figures.R . --prepare-only
 ```
 
--   Extract phenotypes, genotypes, and number of individuals phenotyped per trait
+The default workflow runs modules 01–13 and produces both main tables and Supplementary Tables S1–S14, S21–S27, S30 and S33. S27 and S30 use curated metadata. S33 is reconstructed from the YKO source maps. Generated outputs are written to `Code/results/` and are not intended for version control.
 
-``` r
-gdata = extractGenotype(cross)
-n.pheno = countStrainsPerTrait(cross$pheno) 
-pdata.01 = extractScaledPhenotype(cross, TRUE)
+The archived permutation maxima are included in the QTL statistics directory. By default, the workflow recalculates the observed statistics and reuses the recorded null distributions. To recalculate the full permutation calibrations (1,000 permutations per calibration by default) after preparing the model inputs:
+
+```bash
+Rscript 05_QTL_permutation.R . --recompute
+Rscript 06_QTL_common_cohort.R . --recompute
+Rscript 08_conditional_QTL.R . --recompute
 ```
 
--   Calculate empirical FDRs using a permutation approach.
+The permutation replay test checks selected archived permutations and a direct-fit kernel. It is not a new full permutation calibration.
 
-``` r
-cross_new <- cross
-cross_new$pheno <- as.data.frame(pdata.01)
-operm <- scanone(cross_new, method = 'mr', n.perm=1000)
-summary(operm, alpha=0.05)
+## Figures
+
+Public-data figure preparation covers Figs. 2–3 and Extended Data Figs. 1–7. Fig. 1 is supplied experimental-design artwork. Extended Data Figs. 8–9 depend on the RNA inputs described below.
+
+For figure export on the recorded macOS graphics environment, after obtaining the complete inputs and running the public analyses:
+
+```bash
+Rscript run_figures.R .
 ```
 
--   Calculate LOD scores for each genotypic marker and each trait
+The figure scripts use Quartz and the fonts specified in the plotting scripts. Other platforms may require graphics-device and font adaptation.
 
-``` r
-LODS.01 = get.LOD.by.COR(n.pheno, pdata.01, gdata)
-LODS.01s = LODmatrix.2.scanone(LODS.01, cross)
-peaklist.01 = getChrPeaks(mindex.split, chr.mindex.offset, LODS.01) 
-peakArray.01 = getPeakArray(peaklist.01, 3.63)
+## RNA and sequencing metadata availability
+
+Raw RNA-seq reads, the final count and TPM matrices, sequencing sample records, the original mating-type/marker/sequencing QC workbook and the private RNA numerical references are not distributed in this repository. Consequently, Supplementary Tables S15–S20, S28–S29 and S31–S32 cannot be regenerated from public files alone.
+
+The corresponding analysis scripts are included for transparency. Authorized local copies of the required inputs must be placed under `Code/private_inputs/` according to `Code/README.md` (full-release workflow). For instance, the expected expression inputs are:
+
+- `Code/private_inputs/RNA/countData.txt`
+- `Code/private_inputs/RNA/tpm_all_isoform.rds`
+- `Code/private_inputs/metadata/SuppTables_SA.xlsx`
+
+After supplying all authorized inputs, the optional full workflow is:
+
+```bash
+Rscript run_pipeline.R . --full
+Rscript generate_tables.R . --full
+Rscript validate_results.R . --full
+Rscript run_figures.R . --full
 ```
 
--   Estimate the phenotypic residuals by fitting trait-specific linear models that included the significant QTL genotypes as additive covariates
+Stage 14 is a separate dry-run-first XAEM workflow. XAEM, original reads and external reference sequences are not bundled. A verified end-to-end transformation from all 96 sequencing records to the final 48-library count matrix has not been established in this code package. The expression-analysis stages start from the supplied manuscript count matrix. Stage 19 defaults to archived count-model results when these are provided; it can also be invoked separately with `--recompute` after preparing its inputs.
 
-``` r
-pdata.02 = getPhenoResids(pdata.01, gdata, peakArray.01) 
-```
+No public sequencing accession is asserted here. See `Code/QUANTIFICATION_STATUS.md` in the complete release for details. Do not commit unpublished input data or output caches.
 
-**Note: This process of peak detection, calculation of empirical significance thresholds and expansion of the linear model for each trait to include significant QTLs detected at each step was repeated four times.**
+## Verification
 
-### Estimating heritability
+The stored validation report documents 284 passed checks for the public-data release, with zero failures, including comparisons against the numerical reference tables. The complete local workflow was tested separately with authorized private inputs (296 passed checks, including comparisons of all 33 supplementary tables). These records describe the tested release and do not certify that an incomplete checkout can reproduce it or that the raw-read quantification has been fully rerun. See `Code/BUILD_VERIFICATION.md` and `Code/validation/`.
 
-Heritability analysis was performed using the R package [hglm v2.2.1](https://cran.r-project.org/web/packages/hglm/), the code can be found in [h2.estimate.R](https://github.com/JTChen98/F2_synII/blob/main/Code/h2.estimate.R).
+## Data provenance and reuse
 
-``` r
-geno[1:5,1:5]
-```
-
-    ##                 marker A01_01 A01_02 A01_03 A01_04
-    ## 27915_chr01_27915_T_C      R      B      R      R
-    ## 28323_chr01_28323_G_A      R      B      R      R
-    ## 28652_chr01_28652_G_T      R      B      R      R
-    ## 29667_chr01_29667_C_A      R      B      R      R
-    ## 30756_chr01_30756_C_G      R      B      R      R
-
--   The design matrix for the fixed effects
-
-``` r
-X <- t(as.matrix(geno[,-1] == 'R'))*1
-colnames(X) <- geno$marker
-X <- scale(X)
-A <- tcrossprod(X)/ncol(X)
-X <- matrix(1, nrow(A), 1)
-```
-
--   The design matrix for the random effects
-
-``` r
-svdA <- svd(A)
-Z <- svdA$u %*% diag(sqrt(svdA$d))
-```
-
--   Fitting Hierarchical Generalized Linear Model
-
-``` r
-model <- hglm(y = phenotype, X = X, Z = Z)
-```
-
-### Gene expression quantification
-
-Gene expressions from the RNA-sequencing experiment were quantified using [XAEM v0.1.2](https://github.com/WenjiangDeng/XAEM/), the code can be found in [XAEM.sh](https://github.com/JTChen98/F2_synII/blob/main/Code/XAEM.sh).
-
--   Indexing transcripts
-
-``` sh
-TxIndexer -t /path/to/transcripts.fa -o /path/to/TxIndexer_idx
-```
-
--   Construction of the X matrix
-
-``` sh
-Rscript XAEM_home/R/genPolyesterSimulation.R /path/to/transcripts.fa /path/to/design_matrix
-GenTC -i /path/to/TxIndexer_idx -l IU -1 /path/to/design_matrix/sample_01_1.fasta -2 /path/to/design_matrix/sample_01_2.fasta -p 8 -o /path/to/design_matrix
-Rscript XAEM_home/R/buildCRP.R in=/path/to/design_matrix/eqClass.txt out=/path/to/design_matrix/X_matrix.RData H=0.025
-```
-
--   Construction of the Y count matrix
-
-``` sh
-Rscript Create_count_matrix.R workdir=/path/to/XAEM_project core=8
-```
-
--   Updating the X matrix and isoform expression using AEM algorithm
-
-``` sh
-Rscript AEM_update_X_beta.R workdir=/path/to/XAEM_project core=8 design.matrix=X_matrix.RData isoform.out=XAEM_isoform_expression.RData paralog.out=XAEM_paralog_expression.RData merge.paralogs=FALSE isoform.method=average remove.ycount=TRUE
-```
+- BY × RM genotype data: [YeastCross_BYxRM](http://genomics-pubs.princeton.edu/YeastCross_BYxRM/).
+- Earlier phenotype/analysis archive: [JTChen98/F2_synII](https://github.com/JTChen98/F2_synII). The earlier scripts describe a previous analysis; the numbered scripts in this repository describe the revised 48 h workflow.
+- Reference and annotation sources: [04_Metadata/Annotation_source_versions.csv](04_Metadata/Annotation_source_versions.csv), with more detailed version and checksum manifests in the complete code release.
 
 ## Citation
 
-If you want to cite this paper:
+Please cite the associated manuscript when using these data or analysis scripts:
 
--   Chen, J., Zheng, J., Wang, Y., Wang, Y., Feng, X., Li, T., Chen, X., Liu, L., Fu, X., Shen, Y., Shen, X. The nature of supernature: Unveiling the doppelgänger effect of a synthetic chromosome. (2024)  
+-   Chen, J., Zheng, J. et al. *Non-heritable fitness of synthetic yeast carrying synII*. (2027).
+
+Add the published article citation and DOI when available; no DOI or publication status is asserted here.
