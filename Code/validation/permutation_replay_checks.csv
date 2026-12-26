@@ -1,0 +1,17 @@
+"model","environment","permutations_checked","maximum_absolute_LOD_difference","passed"
+"full sample","YPD",3,4.88498130835069e-15,TRUE
+"full sample","YPD:37C",3,4.35207425653061e-14,TRUE
+"full sample","Sorbitol",3,3.99680288865056e-15,TRUE
+"full sample","Ethanol",3,4.52970994047064e-14,TRUE
+"full sample","Magnesium_Chloride",3,3.10862446895044e-15,TRUE
+"full sample","Cycloheximide",3,3.5527136788005e-15,TRUE
+"full sample","Zeocin",3,4.48530101948563e-14,TRUE
+"common cohort","YPD",3,4.44089209850063e-15,TRUE
+"common cohort","YPD:37C",3,3.10862446895044e-15,TRUE
+"common cohort","Sorbitol",3,4.88498130835069e-15,TRUE
+"common cohort","Ethanol",3,4.88498130835069e-15,TRUE
+"common cohort","Magnesium_Chloride",3,2.22044604925031e-15,TRUE
+"common cohort","Cycloheximide",3,5.32907051820075e-15,TRUE
+"common cohort","Zeocin",3,4.88498130835069e-15,TRUE
+"conditional","Magnesium_Chloride",3,3.5527136788005e-15,TRUE
+"projected versus direct nested fit","Magnesium_Chloride",3,0,TRUE
