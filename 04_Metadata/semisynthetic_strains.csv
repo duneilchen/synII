@@ -1,0 +1,20 @@
+strain_id,construct,alias_as_recorded,synthetic_start_kb,synthetic_end_kb,mating_type_as_recorded,genotype_as_recorded,assayed_conditions,growth_time_h,backgrounds_per_condition,source_excel_row
+YS001,A_A,synIIA-A,1,32,MATa,MATa his3Δ1 leu2Δ0 LYS2 met15Δ0 ura3Δ0 synII[1-32kb]::URA3,YPD; MgCl2,48,190,3
+YS003,A_C,synIIA-C,1,94,MATa,MATa his3Δ1 leu2Δ0 LYS2 met15Δ0 ura3Δ0 synII[1-94kb]::URA3,YPD; MgCl2,48,190,5
+YS004,A_D,synIIA-D,1,121,MATa,MATa his3Δ1 leu2Δ0 LYS2 met15Δ0 ura3Δ0 synII[1-121kb]::LEU2,YPD; MgCl2,48,190,6
+YS006,A_F,synIIA-F,1,187,MATa,MATa his3Δ1 leu2Δ0 LYS2 met15Δ0 ura3Δ0 synII[1-187kb]::LEU2,YPD; MgCl2,48,190,8
+YS007,A_G,synIIA-G,1,218,MATa,MATa his3Δ1 leu2Δ0 LYS2 met15Δ0 ura3Δ0 synII[1-218kb]::URA3,YPD; MgCl2,48,190,9
+YS008,A_H,synIIA-H,1,250,MATa,MATa his3Δ1 leu2Δ0 LYS2 met15Δ0 ura3Δ0 synII[1-250kb]::LEU2,YPD; MgCl2,48,190,10
+YS009,A_I,synIIA-I,1,281,MATa,MATa his3Δ1 leu2Δ0 LYS2 met15Δ0 ura3Δ0 synII[1-281kb]::URA3,YPD; MgCl2,48,190,11
+YS010,A_J,synIIA-J,1,308,MATa,MATa his3Δ1 leu2Δ0 LYS2 met15Δ0 ura3Δ0 synII[1-308kb]::LEU2,YPD; MgCl2,48,190,12
+YS011,A_K,synIIA-K,1,336,MATa,MATa his3Δ1 leu2Δ0 LYS2 met15Δ0 ura3Δ0 synII[1-336kb]::URA3,YPD; MgCl2,48,190,13
+YS012,A_L,synIIA-L,1,364,MATa,MATa his3Δ1 leu2Δ0 LYS2 met15Δ0 ura3Δ0 synII[1-364kb]::LEU2,YPD; MgCl2,48,190,14
+YS013,A_M,synIIA-M,1,392,MATa,MATa his3Δ1 leu2Δ0 LYS2 met15Δ0 ura3Δ0 synII[1-392kb]::URA3,YPD; MgCl2,48,190,15
+YS014,A_N,synIIA-N,1,427,MATa,MATa his3Δ1 leu2Δ0 LYS2 met15Δ0 ura3Δ0 synII[1-427kb]::LEU2,YPD; MgCl2,48,190,16
+YS015,A_O,synIIA-O,1,458,MATa,MATa his3Δ1 leu2Δ0 LYS2 met15Δ0 ura3Δ0 synII[1-458kb]::URA3,YPD; MgCl2,48,190,17
+YS016,A_P,synIIA-P,1,483,MATa,MATa his3Δ1 leu2Δ0 LYS2 met15Δ0 ura3Δ0 synII[1-483kb]::LEU2,YPD; MgCl2,48,190,18
+YS017,A_Q,synIIA-Q,1,515,MATa,MATa his3Δ1 leu2Δ0 LYS2 met15Δ0 ura3Δ0 synII[1-515kb]::URA3,YPD; MgCl2,48,190,19
+YS018,A_R,synIIA-R,1,546,MATa,MATa his3Δ1 leu2Δ0 LYS2 met15Δ0 ura3Δ0 synII[1-546kb]::LEU2,YPD; MgCl2,48,190,20
+YS019,R_R,synIIR-R,512,546,MATα,MATα his3Δ1 leu2Δ0 LYS2 met15Δ0 ura3Δ0 synII[512-546kb]::LEU2,YPD; MgCl2,48,190,21
+YS023,R_V,synIIR-V,512,672,MATα,MATα his3Δ1 leu2Δ0 LYS2 met15Δ0 ura3Δ0 synII[512-672kb]::LEU2,YPD; MgCl2,48,190,25
+YS025,R_X,synIIR-X,512,736,MATα,MATα his3Δ1 leu2Δ0 LYS2 met15Δ0 ura3Δ0 synII[512-736kb]::LEU2,YPD; MgCl2,48,190,27
