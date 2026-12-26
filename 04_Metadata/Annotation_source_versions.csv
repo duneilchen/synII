@@ -1,0 +1,5 @@
+resource,version_or_access_date,date_type,source,use
+SGD verified gene features,2026-11-14,access date,https://www.yeastgenome.org,Verified ORFs overlapping local QTL support ranges
+GO basic ontology,2026-07-26,ontology release,https://purl.obolibrary.org/obo/go/go-basic.obo,Closure of GO:0040007 and GO:0016049 through is_a descendants
+GO-distributed yeast annotations,2026-08-04,annotation header date,https://current.geneontology.org/annotations/sgd.gaf.gz,Positive gene annotations; NOT qualifiers excluded
+GO release referenced by annotation header,2026-08-02,referenced ontology release,https://current.geneontology.org/annotations/sgd.gaf.gz,Annotation version identity
